@@ -6,7 +6,7 @@
 
 <p align="center">
   所见所闻，即刻读懂。一款 iPhone 本机翻译 App：屏幕翻译、智能镜头、语音翻译。<br>
-  <a href="README.en.md">English</a>
+  <a href="https://91vrvd.github.io/qingyi/">在线播放宣传视频</a> · <a href="README.en.md">English</a>
 </p>
 
 > **状态：个人技术原型。** 可以编译、安装到真机使用，但没有经过完整的产品验收，也没有上架 App Store。部分功能在不同 App、不同系统版本上的表现仍需要实测。

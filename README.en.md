@@ -6,7 +6,7 @@
 
 <p align="center">
   Everything you see and hear — understood. An on-device translator for iPhone: screen translation, smart lens and live speech translation.<br>
-  <a href="README.md">中文</a>
+  <a href="https://91vrvd.github.io/qingyi/">Watch Promo Video</a> · <a href="README.md">中文</a>
 </p>
 
 > **Status: personal prototype.** It builds and runs on a real iPhone, but it has not gone through full product QA and is not on the App Store. Behaviour across apps and iOS versions still needs real-device testing.
