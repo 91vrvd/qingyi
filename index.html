@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>青译翻译 · 宣传演示视频 | Qingyi Translate</title>
+  <meta name="description" content="青译翻译（Qingyi Translate）宣传演示视频：iPhone 本机屏幕翻译、智能镜头、语音翻译与多款主题。" />
+  <meta name="theme-color" content="#07130d" />
+  <meta property="og:type" content="video.other" />
+  <meta property="og:title" content="青译翻译 · 宣传演示视频" />
+  <meta property="og:description" content="所见所闻，即刻读懂。iPhone 本机屏幕翻译、智能镜头、语音翻译与多款主题。" />
+  <meta property="og:image" content="https://91vrvd.github.io/qingyi/poster.jpg" />
+  <style>
+    :root {
+      --bg-0: #050d09;
+      --bg-1: #0b1c14;
+      --card: rgba(12, 27, 20, 0.78);
+      --border: rgba(126, 240, 166, 0.16);
+      --border-strong: rgba(126, 240, 166, 0.34);
+      --text: #eef7f1;
+      --muted: #9eb7a7;
+      --accent: #7ef0a6;
+      --accent-dark: #072213;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background:
+        radial-gradient(920px 520px at 50% -10%, rgba(56, 189, 114, 0.18), transparent 65%),
+        radial-gradient(640px 420px at 85% 95%, rgba(28, 130, 84, 0.12), transparent 70%),
+        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 100%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #aef7c6, #5fd68a);
+      color: var(--accent-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 8px 24px rgba(126, 240, 166, 0.22);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn:hover {
+      background: rgba(126, 240, 166, 0.12);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-dark);
+      border-color: transparent;
+    }
+
+    .btn-primary:hover {
+      background: #96f5b7;
+      border-color: transparent;
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #020705;
+      border: 1px solid var(--border);
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.62),
+        0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #020705;
+    }
+
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: radial-gradient(circle at center, rgba(5, 13, 9, 0.18), rgba(5, 13, 9, 0.56));
+      border: 0;
+      cursor: pointer;
+      color: var(--text);
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .play-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .play-circle {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: rgba(126, 240, 166, 0.94);
+      color: var(--accent-dark);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 14px 40px rgba(126, 240, 166, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .play-overlay:hover .play-circle {
+      transform: scale(1.06);
+      background: #a0f7be;
+    }
+
+    .play-circle svg {
+      width: 30px;
+      height: 30px;
+      margin-left: 4px;
+      fill: currentColor;
+    }
+
+    .play-label {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(5, 13, 9, 0.68);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .meta-card {
+      margin-top: 20px;
+      padding: 18px 22px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .meta-copy h1 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .meta-copy p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      color: #d6f7e1;
+      background: rgba(126, 240, 166, 0.08);
+      border: 1px solid rgba(126, 240, 166, 0.2);
+    }
+
+    .footer {
+      margin-top: auto;
+      padding-top: 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 18px 14px 32px;
+      }
+      .stage {
+        border-radius: 14px;
+      }
+      .play-circle {
+        width: 64px;
+        height: 64px;
+      }
+      .meta-card {
+        padding: 15px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">译</div>
+        <div>
+          <div class="brand-title">青译翻译 · 宣传视频</div>
+          <div class="brand-sub">Qingyi Translate · On-device iPhone Translator</div>
+        </div>
+      </div>
+      <nav class="actions" aria-label="相关链接">
+        <a class="btn btn-primary" href="https://github.com/91vrvd/qingyi" target="_blank" rel="noopener noreferrer">查看开源代码</a>
+        <a class="btn" href="https://github.com/91vrvd" target="_blank" rel="noopener noreferrer">返回 GitHub 主页</a>
+      </nav>
+    </header>
+
+    <section class="stage" aria-label="青译翻译宣传视频播放器">
+      <video
+        id="promoVideo"
+        controls
+        playsinline
+        preload="metadata"
+        poster="./poster.jpg"
+      >
+        <source src="./qingyi-promo.mp4" type="video/mp4" />
+        你的浏览器暂不支持 HTML5 视频播放，可前往 <a href="./qingyi-promo.mp4">直接打开视频文件</a>。
+      </video>
+
+      <button id="playOverlay" class="play-overlay" type="button" aria-label="点击播放宣传视频">
+        <span class="play-circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+        </span>
+        <span class="play-label">点击播放宣传视频 · 01:10 · 1080p</span>
+      </button>
+    </section>
+
+    <section class="meta-card">
+      <div class="meta-copy">
+        <h1>所见所闻，即刻读懂</h1>
+        <p>Everything you see and hear — understood. 基于 SwiftUI、Vision、ML Kit 与 Apple Translation 的 iPhone 本机翻译原型。</p>
+      </div>
+      <div class="pills" aria-label="核心特性">
+        <span class="pill">屏幕翻译</span>
+        <span class="pill">智能镜头</span>
+        <span class="pill">语音翻译</span>
+        <span class="pill">多款主题</span>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>1920×1080 · 30fps · H.264 / AAC · 流式在线播放</span>
+      <span><a href="https://github.com/91vrvd/qingyi" target="_blank" rel="noopener noreferrer">github.com/91vrvd/qingyi</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var video = document.getElementById('promoVideo');
+      var overlay = document.getElementById('playOverlay');
+
+      function hideOverlay() {
+        overlay.classList.add('hidden');
+      }
+
+      overlay.addEventListener('click', function () {
+        hideOverlay();
+        var p = video.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(function () {});
+        }
+      });
+
+      video.addEventListener('play', hideOverlay);
+      video.addEventListener('ended', function () {
+        overlay.classList.remove('hidden');
+      });
+    })();
+  </script>
+</body>
+</html>
