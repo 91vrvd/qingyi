@@ -32,6 +32,25 @@ final class ShareViewController: UIViewController {
         importImage()
     }
 
+    private static func resolveSharedAppGroup() -> String {
+        let fm = FileManager.default
+        if let altGroups = Bundle.main.object(forInfoDictionaryKey: "ALTAppGroups") as? [String],
+           let match = altGroups.first(where: { !$0.isEmpty && fm.containerURL(forSecurityApplicationGroupIdentifier: $0) != nil }) {
+            return match
+        }
+        if let bundleID = Bundle.main.bundleIdentifier,
+           let dot = bundleID.lastIndex(of: ".") {
+            let hostID = String(bundleID[..<dot])
+            if !hostID.isEmpty {
+                let derived = "group.\(hostID)"
+                if fm.containerURL(forSecurityApplicationGroupIdentifier: derived) != nil {
+                    return derived
+                }
+            }
+        }
+        return "group.com.liu.lingjing.translate"
+    }
+
     private func importImage() {
         guard let provider = extensionContext?.inputItems
             .compactMap({ $0 as? NSExtensionItem })
@@ -41,10 +60,11 @@ final class ShareViewController: UIViewController {
             finish("没有收到可识别的图片")
             return
         }
+        let appGroup = Self.resolveSharedAppGroup()
         provider.loadDataRepresentation(forTypeIdentifier: type) { [weak self] data, error in
             guard let self else { return }
             guard let data, UIImage(data: data) != nil,
-                  let folder = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.com.liu.lingjing.translate") else {
+                  let folder = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroup) else {
                 DispatchQueue.main.async { self.finish("图片导入失败：\(error?.localizedDescription ?? "格式或共享容器不可用")") }
                 return
             }

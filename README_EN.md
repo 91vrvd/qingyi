@@ -12,9 +12,19 @@
 
 ---
 
+## Download
+
+**Latest: `v0.1.0` · iOS (Unsigned IPA)**
+
+- [Download Qingyi-0.1.0-iOS.ipa](https://github.com/91vrvd/qingyi/releases/download/v0.1.0/Qingyi-0.1.0-iOS.ipa) · [Latest Release](https://github.com/91vrvd/qingyi/releases/latest)
+- Requirements: iPhone running **iOS 26.0+** (real device required for translation and Picture-in-Picture).
+- Sideloading: Unsigned IPA with 3 embedded extensions (Broadcast, Share, Widget). Runtime App Group & broadcast extension IDs are now resolved dynamically after re-signing. When installing via **SideStore / AltStore / TrollStore / Sideloadly / ESign**, **keep extensions enabled (do not strip Extensions / embedded)**. If a free Apple ID hits the App ID limit, use TrollStore, LiveContainer, or build directly with Xcode.
+
 ## Features at a Glance
 
 An on-device offline iPhone translator bringing together: **ReplayKit screen translation** (on-device Vision OCR with live Picture-in-Picture overlays or subtitles), **Smart Lens** (in-place image translation from Photos, clipboard, or Shortcuts with native text selection and save), **live speech subtitles** (microphone or device audio into scrolling bilingual PiP captions), **switchable offline engines** (Google ML Kit & Apple Translation across 14 languages), **multiple UI themes & custom wallpapers**, plus **Home Screen widgets, Share Extension, and Shortcuts App Intents**.
+
+**v0.1.0 Release**: First downloadable unsigned IPA with dynamic App Group and broadcast extension ID resolution for sideloading.
 
 > **Status: personal prototype.** It builds and runs on a real iPhone, but it has not gone through full product QA and is not on the App Store. Behaviour across apps and iOS versions still needs real-device testing.
 
@@ -52,8 +62,7 @@ An on-device offline iPhone translator bringing together: **ReplayKit screen tra
 3. **Change the bundle identifiers and App Group.** `com.liu.lingjing.translate` is already registered by the original author, so replace the prefix with your own in all of these places:
    - `PRODUCT_BUNDLE_IDENTIFIER` of the four targets (extensions must start with the main app's ID)
    - the App Group `group.com.liu.lingjing.translate` in the three `.entitlements` files
-   - `sharedGroup` and `preferredExtension` in `iOS/Lingjing/Screen.swift`
-   - `group` in `iOS/LingjingBroadcast/SampleHandler.swift`
+   - `sharedGroup` / `preferredExtension` in `iOS/Lingjing/Screen.swift` and App Group lookup in `SampleHandler.swift` / `ShareViewController.swift` now automatically derive `group.<mainBundleID>` (or read `ALTAppGroups`) and `<mainBundleID>.broadcast` at runtime.
 4. Select your iPhone, enable Developer Mode on the device and press Run.
 5. First run: pick source and target languages in Settings and download the models; translation then works offline.
 

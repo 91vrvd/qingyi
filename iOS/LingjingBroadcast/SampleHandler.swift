@@ -11,7 +11,26 @@ final class SampleHandler: RPBroadcastSampleHandler {
     private let context = CIContext(options: [.cacheIntermediates: false])
     private var lastPreview = Date.distantPast
     private var lastOCRFrame = Date.distantPast
-    private let group = "group.com.liu.lingjing.translate"
+    private static func resolveSharedAppGroup() -> String {
+        let fm = FileManager.default
+        if let altGroups = Bundle.main.object(forInfoDictionaryKey: "ALTAppGroups") as? [String],
+           let match = altGroups.first(where: { !$0.isEmpty && fm.containerURL(forSecurityApplicationGroupIdentifier: $0) != nil }) {
+            return match
+        }
+        if let bundleID = Bundle.main.bundleIdentifier,
+           let dot = bundleID.lastIndex(of: ".") {
+            let hostID = String(bundleID[..<dot])
+            if !hostID.isEmpty {
+                let derived = "group.\(hostID)"
+                if fm.containerURL(forSecurityApplicationGroupIdentifier: derived) != nil {
+                    return derived
+                }
+            }
+        }
+        return "group.com.liu.lingjing.translate"
+    }
+
+    private let group = SampleHandler.resolveSharedAppGroup()
     private var voiceMode = false
     private var lastModeCheck = Date.distantPast
     private var lastStateRefresh = Date.distantPast

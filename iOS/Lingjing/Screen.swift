@@ -3,7 +3,23 @@ import ReplayKit
 import AVKit
 import CoreImage
 
-let sharedGroup = "group.com.liu.lingjing.translate"
+private func resolveSharedAppGroup() -> String {
+    let fm = FileManager.default
+    if let altGroups = Bundle.main.object(forInfoDictionaryKey: "ALTAppGroups") as? [String],
+       let match = altGroups.first(where: { !$0.isEmpty && fm.containerURL(forSecurityApplicationGroupIdentifier: $0) != nil }) {
+        return match
+    }
+    if let bundleID = Bundle.main.bundleIdentifier, !bundleID.isEmpty {
+        let derived = "group.\(bundleID)"
+        if fm.containerURL(forSecurityApplicationGroupIdentifier: derived) != nil {
+            return derived
+        }
+    }
+    return "group.com.liu.lingjing.translate"
+}
+
+let sharedGroup = resolveSharedAppGroup()
+let broadcastExtensionIdentifier = "\(Bundle.main.bundleIdentifier ?? "com.liu.lingjing.translate").broadcast"
 // ReplayKit includes the system PiP in the captured picture on this device.
 // AVKit exposes no PiP window coordinates, so a green frame in our video is
 // located in captured frames and excluded from OCR and the next PiP frame.
@@ -64,7 +80,7 @@ struct BroadcastPicker: UIViewRepresentable {
     func makeUIView(context: Context) -> FullWidthBroadcastPicker {
         let view = FullWidthBroadcastPicker(frame: CGRect(x: 0, y: 0, width: 60, height: 60))
         view.fillsBounds = false
-        view.preferredExtension = "com.liu.lingjing.translate.broadcast"
+        view.preferredExtension = broadcastExtensionIdentifier
         view.showsMicrophoneButton = false
         view.onTap = onTap
         return view
@@ -98,7 +114,7 @@ struct HiddenBroadcastPicker: UIViewRepresentable {
     func makeCoordinator() -> Coordinator { Coordinator() }
     func makeUIView(context: Context) -> RPSystemBroadcastPickerView {
         let view = RPSystemBroadcastPickerView(frame: CGRect(x: 0, y: 0, width: 4, height: 4))
-        view.preferredExtension = "com.liu.lingjing.translate.broadcast"
+        view.preferredExtension = broadcastExtensionIdentifier
         view.showsMicrophoneButton = false
         view.alpha = 0.011
         view.accessibilityElementsHidden = true
@@ -126,7 +142,7 @@ struct VoiceBroadcastStartPicker: UIViewRepresentable {
     var onTap: () -> Void
     func makeUIView(context: Context) -> FullWidthBroadcastPicker {
         let view = FullWidthBroadcastPicker()
-        view.preferredExtension = "com.liu.lingjing.translate.broadcast"
+        view.preferredExtension = broadcastExtensionIdentifier
         view.showsMicrophoneButton = false
         view.alpha = 0.02
         view.accessibilityLabel = "开启字幕，打开系统广播面板"
