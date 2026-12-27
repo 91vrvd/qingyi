@@ -5,9 +5,16 @@
 <h1 align="center">Qingyi Translate · 青译翻译</h1>
 
 <p align="center">
-  Everything you see and hear — understood. An on-device translator for iPhone: screen translation, smart lens and live speech translation.<br>
-  <a href="https://91vrvd.github.io/qingyi/">Watch Promo Video</a> · <a href="README.md">中文</a>
+  Everything you see and hear — understood. An on-device translator for iPhone: screen translation, smart lens and live speech translation.<br><br>
+  <a href="README.md">中文</a> | <b>English</b><br><br>
+  <a href="https://91vrvd.github.io/qingyi/"><b>Watch Promo Video</b></a>
 </p>
+
+---
+
+## Features at a Glance
+
+An on-device offline iPhone translator bringing together: **ReplayKit screen translation** (on-device Vision OCR with live Picture-in-Picture overlays or subtitles), **Smart Lens** (in-place image translation from Photos, clipboard, or Shortcuts with native text selection and save), **live speech subtitles** (microphone or device audio into scrolling bilingual PiP captions), **switchable offline engines** (Google ML Kit & Apple Translation across 14 languages), **multiple UI themes & custom wallpapers**, plus **Home Screen widgets, Share Extension, and Shortcuts App Intents**.
 
 > **Status: personal prototype.** It builds and runs on a real iPhone, but it has not gone through full product QA and is not on the App Store. Behaviour across apps and iOS versions still needs real-device testing.
 
